@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Sena Tesfaye | Portfolio</title> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> 
+    <style>   
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; } 
+        body { line-height: 1.6; color: #e2e8f0; scroll-behavior: smooth; background-color: #020617; } 
+
+        /* Navigation */
+        .navbar { 
+            background-color: #1e1b4b; 
+            padding: 1.2rem 5%; 
+            display: flex; 
+            justify-content: flex-end; 
+            align-items: center;
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000; 
+            border-bottom: 1px solid rgba(236, 72, 153, 0.2);
+        } 
+        .nav-links a { 
+            color: #f8fafc; 
+            text-decoration: none; 
+            margin-left: 1.5rem; 
+            font-weight: 600; 
+            font-size: 0.9rem;
+            transition: 0.3s; 
+        } 
+        .nav-links a:hover { color: #ec4899; } 
+
+        .hero { 
+            height: 100vh; 
+            background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            color: white; 
+        } 
+        .hero-content h1 { font-size: 3.8rem; margin-bottom: 10px; } 
+        .hero-content span { color: #ec4899; } 
+        .btn-contact { display: inline-block; background: #ec4899; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; margin-top: 30px; padding: 12px 30px; transition: 0.3s; } 
+        .btn-contact:hover { background: #be185d; }
+
+        /* Section Global Styles */
+        section { padding: 100px 10%; color: white; }
+        h2 { text-align: center; margin-bottom: 50px; font-size: 2.5rem; color: #ec4899; }
+
+        /* Services Section */
+        .services { background-color: #312e81; }
+        .service-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-box { 
+            background: #1e1b4b; 
+            padding: 40px; 
+            border-radius: 10px; 
+            text-align: center; 
+            transition: 0.3s;
+            border: 1px solid rgba(236, 72, 153, 0.1);
+        }
+        .service-box:hover { transform: translateY(-10px); border-color: #ec4899; }
+        .service-box i { font-size: 3rem; color: #ec4899; margin-bottom: 20px; }
+
+        /* Skills Section */
+        .skills-container { display: flex; gap: 60px; flex-wrap: wrap; }
+        .skills-content, .skills-bars { flex: 1; min-width: 300px; }
+        .bar-container { margin-bottom: 25px; } 
+        .info { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: bold; } 
+        .line { height: 10px; background: #1e293b; border-radius: 10px; position: relative; } 
+        .line::before { content: ""; position: absolute; height: 100%; background: #ec4899; border-radius: 10px; left: 0; } 
+        .line.web::before { width: 92%; } 
+        .line.dev::before { width: 85%; } 
+        .line.problem::before { width: 90%; } 
+        
+        .read-more-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: transparent;
+            color: #ec4899;
+            border: 1px solid #ec4899;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .read-more-btn:hover { background: #ec4899; color: white; }
+
+        /* Contact Section */
+        .contact { background-color: #111827; }
+        .contact-container { display: flex; gap: 50px; flex-wrap: wrap; }
+        .contact-info { flex: 1; min-width: 300px; }
+        .contact-form { flex: 1.5; min-width: 300px; display: flex; flex-direction: column; gap: 15px; }
+        
+        .info-item { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; font-size: 1.1rem; }
+        .info-item i { color: #ec4899; font-size: 1.5rem; }
+
+        .contact-form input, .contact-form textarea { 
+            padding: 15px; 
+            border-radius: 4px; 
+            border: 1px solid #4c1d95; 
+            background: #1e1b4b; 
+            color: white; 
+            outline: none;
+        }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: #ec4899; }
+        
+        .btn-send { 
+            padding: 15px; 
+            background: #ec4899; 
+            border: none; 
+            font-weight: bold; 
+            cursor: pointer; 
+            border-radius: 4px; 
+            color: white; 
+            transition: 0.3s;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+        .btn-send:hover { background: #be185d; }
+
+        /* Footer */
+        footer { background-color: #020617; color: #94a3b8; padding: 40px; text-align: center; border-top: 1px solid rgba(236, 72, 153, 0.1); } 
+        footer span { color: #ec4899; font-weight: bold; } 
+
+        @media (max-width: 768px) { 
+            .navbar { justify-content: center; padding: 1rem; } 
+            .nav-links { display: flex; gap: 10px; } 
+            .hero-content h1 { font-size: 2.8rem; } 
+        } 
+    </style> 
+</head> 
+<body> 
+ 
+    <nav class="navbar"> 
+        <div class="nav-links"> 
+            <a href="#home">Home</a> 
+            <a href="#about">About</a> 
+            <a href="#services">Services</a> 
+            <a href="#skill">Skills</a> 
+            <a href="#contact">Contact</a> 
+        </div> 
+    </nav> 
+ 
+    <section id="home" class="hero"> 
+        <div class="hero-content"> 
+            <h1>Hi, I am <span>Sena Tesfaye</span></h1> 
+            <p style="font-size: 1.5rem; color: #cbd5e1;">Natural Science Student & Web Developer</p>
+            <a href="#contact" class="btn-contact">Get In Touch</a> 
+        </div> 
+    </section> 
+
+    <section id="about"> 
+        <h2>About Me</h2> 
+        <p style="color: #cbd5e1; max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.2rem;">
+            I am <b>Sena Tesfaye</b>. As a Natural Science student with a deep passion for technology, I bridge the gap between scientific thinking and digital creation. I specialize in crafting elegant, user-friendly websites that solve real-world problems.
+        </p>
+    </section> 
+
+    <section id="services" class="services">
+        <h2>My Services</h2>
+        <div class="service-container">
+            <div class="service-box">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h3>Web Development</h3>
+                <p>Building responsive and high-performance websites using the latest industry standards.</p>
+            </div>
+            <div class="service-box">
+                <i class="fa-solid fa-microscope"></i>
+                <h3>Scientific Insights</h3>
+                <p>Applying analytical skills from natural science to data-driven web solutions and research.</p>
+            </div>
+            <div class="service-box">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h3>Design</h3>
+                <p>Creating beautiful and intuitive interfaces that provide the best experience for users.</p>
+            </div>
+        </div>
+    </section>
+ 
+    <section id="skill"> 
+        <h2>My Skills</h2>
+        <div class="skills-container">
+            <div class="skills-content">
+                <p style="color: #cbd5e1;">My journey in Natural Science has sharpened my analytical mind, while Web Development allows me to bring creative ideas to life through code.</p>
+                <a href="#home" class="read-more-btn">Explore More</a>
+            </div>
+            <div class="skills-bars"> 
+                <div class="bar-container"> 
+                    <div class="info"><span>Frontend Design</span><span>99%</span></div> 
+                    <div class="line web"></div> 
+                </div> 
+                <div class="bar-container"> 
+                    <div class="info"><span>Scientific Research</span><span>98%</span></div> 
+                    <div class="line dev"></div> 
+                </div> 
+                <div class="bar-container"> 
+                    <div class="info"><span>Critical Thinking</span><span>97%</span></div> 
+                    <div class="line problem"></div> 
+                </div> 
+            </div> 
+        </div> 
+    </section> 
+ 
+    <section id="contact" class="contact"> 
+        <h2>Contact Me</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Sena Tesfaye</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>sena.tesfaye@example.com</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Addis Ababa, Ethiopia</span>
+                </div>
+            </div>
+
+            <form action="#" class="contact-form"> 
+                <input type="text" placeholder="Your Name"> 
+                <input type="email" placeholder="Your Email"> 
+                <textarea placeholder="Tell me about your project or inquiry..." rows="5"></textarea> 
+                <a href="#home" class="btn-send">Send Message</a> 
+            </form> 
+        </div>
+    </section> 
+ 
+    <footer> 
+        <p>&copy; 2026 <span>Sena Tesfaye</span>. All Rights Reserved.</p> 
+    </footer> 
+</body> 
+</html>
